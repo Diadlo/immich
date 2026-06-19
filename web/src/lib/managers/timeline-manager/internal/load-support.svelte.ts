@@ -11,10 +11,6 @@ export async function loadFromTimeBuckets(
   options: TimelineManagerOptions,
   signal: AbortSignal,
 ): Promise<void> {
-  if (timelineMonth.getFirstAsset()) {
-    return;
-  }
-
   const timeBucket = toISOYearMonthUTC(timelineMonth.yearMonth);
   const bucketResponse = await getTimeBucket(
     {

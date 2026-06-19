@@ -128,7 +128,7 @@ export class TimelineManager extends VirtualScrollManager {
   }
 
   scrollTo(top: number) {
-    this.#scrollableElement?.scrollTo({ top });
+    this.#scrollableElement?.scrollTo({ top, behavior: 'instant' });
     this.updateSlidingWindow();
   }
 
@@ -385,6 +385,7 @@ export class TimelineManager extends VirtualScrollManager {
     const { id } = asset;
     let { timelineMonth } = findTimelineMonthForAssetUtil(this, id) ?? {};
     if (timelineMonth) {
+      await this.loadTimelineMonth(timelineMonth.yearMonth, { cancelable: false });
       return timelineMonth;
     }
 

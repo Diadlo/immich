@@ -254,6 +254,9 @@ export class TimelineMonth {
       addContext.newTimelineDays.add(timelineDay);
     }
 
+    if (timelineDay.viewerAssets.some((va) => va.id === timelineAsset.id)) {
+      return;
+    }
     const viewerAsset = new ViewerAsset(timelineAsset);
     timelineDay.viewerAssets.push(viewerAsset);
     addContext.changedTimelineDays.add(timelineDay);
